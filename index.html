@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Единое окно — Дашборд статистики</title>
+<meta name="description" content="Дашборд статистики Единого окна: муниципальные услуги, заявления по ЧС, оцифровка архива.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+
+<!-- Supabase JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<div class="aurora"><span></span></div>
+<div class="grain-overlay"></div>
+
+<div class="app-shell">
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#08101f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="eyebrow">Единое окно</div>
+        <h1>Дашборд статистики</h1>
+      </div>
+    </div>
+    <div class="live-indicator" id="live-indicator">
+      <span class="live-dot"></span>
+      <span id="live-indicator-text">Синхронизировано с Supabase</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home">
+      <div class="hero">
+        <h2>Показатели работы Единого окна в реальном времени</h2>
+        <p>Выберите раздел, чтобы увидеть общую сумму, динамику по дням, помесячный график,
+           прирост и прогресс выполнения плана.</p>
+      </div>
+
+      <div class="card-grid">
+
+        <button class="section-card" data-card="municipal" data-section="municipal" aria-label="Открыть раздел: муниципальные услуги">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18M4 21V10l8-6 8 6v11M9 21v-5h6v5M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/>
+            </svg>
+          </div>
+          <div>
+            <div class="card-label">Раздел 01</div>
+            <div class="card-title">Заявления по муниципальным услугам, принятые Единым окном</div>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="card-metric" id="home-metric-municipal">—</div>
+              <div class="card-sub">заявлений всего</div>
+            </div>
+            <div class="card-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </div>
+          </div>
+        </button>
+
+        <button class="section-card" data-card="emergency" data-section="emergency" aria-label="Открыть раздел: заявления по ЧС">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="card-label">Раздел 02</div>
+            <div class="card-title">Заявления по ЧС, принятые Единым окном</div>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="card-metric" id="home-metric-emergency">—</div>
+              <div class="card-sub">заявлений всего</div>
+            </div>
+            <div class="card-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </div>
+          </div>
+        </button>
+
+        <button class="section-card" data-card="archive" data-section="archive" aria-label="Открыть раздел: оцифровка архива">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h18M5 7v13h14V7M3 7l2-4h14l2 4M10 12h4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="card-label">Раздел 03</div>
+            <div class="card-title">Оцифрованные листы архива</div>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="card-metric" id="home-metric-archive">—</div>
+              <div class="card-sub">листов всего</div>
+            </div>
+            <div class="card-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </div>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ==================== DETAIL VIEW (template, populated by JS) ==================== -->
+    <section id="view-detail" class="detail-view" hidden>
+      <button class="back-btn" id="back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Назад к разделам
+      </button>
+
+      <div class="detail-header">
+        <div class="detail-icon" id="detail-icon"></div>
+        <div class="detail-title">
+          <h2 id="detail-title">—</h2>
+          <p id="detail-subtitle">—</p>
+        </div>
+        <div class="update-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3M21 12a9 9 0 1 1-9-9"/></svg>
+          <span>Обновлено: <strong id="detail-last-update">—</strong></span>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card total">
+          <div class="stat-label">Всего принято</div>
+          <div class="stat-value"><span id="stat-total">0</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Среднее в день</div>
+          <div class="stat-value"><span id="stat-average">0</span><span class="unit">/ день</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Прирост к предыдущему дню</div>
+          <div class="stat-value"><span id="stat-growth">0</span></div>
+          <div class="stat-trend flat" id="stat-growth-trend">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="progress-ring-wrap">
+            <svg width="46" height="46" viewBox="0 0 46 46">
+              <circle class="progress-ring-track" cx="23" cy="23" r="19"></circle>
+              <circle class="progress-ring-fill" id="progress-ring-fill" cx="23" cy="23" r="19"></circle>
+            </svg>
+            <div class="progress-ring-label" id="progress-ring-label">0%</div>
+          </div>
+          <div class="stat-label">Прогресс выполнения плана</div>
+          <div class="stat-value" style="font-size:20px;"><span id="stat-progress-value">0</span><span class="unit">/ <span id="stat-progress-target">0</span></span></div>
+        </div>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3><span class="legend-dot"></span>Динамика по дням</h3>
+            <span class="panel-sub" id="daily-chart-range">последние 30 дней</span>
+          </div>
+          <canvas id="chart-daily" height="220"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3><span class="legend-dot"></span>По месяцам</h3>
+            <span class="panel-sub" id="monthly-chart-range">12 месяцев</span>
+          </div>
+          <canvas id="chart-monthly" height="220"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="footer-note">Данные загружаются напрямую из Supabase и обновляются автоматически в реальном времени.</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
